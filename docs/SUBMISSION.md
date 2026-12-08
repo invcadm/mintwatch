@@ -1,7 +1,7 @@
 # MintWatch — submission pack
 
 **Track:** AI Agents (Long Tail hackathon, CoinGecko API × Superteam)
-**Repo:** `TODO: public GitHub URL`
+**Repo:** `https://github.com/invcadm/mintwatch`
 **Live app:** `TODO: Railway URL` (or run locally — see README)
 **Demo video:** `TODO: ≤3:00 link`
 
@@ -25,7 +25,8 @@
 | Telegram / Discord alerts | CODE DONE — needs bot credentials to send |
 | README + `.env.example` + DEMO + VERIFIER docs | DONE |
 | Screenshots | DONE — `docs/screenshots` |
-| Public repo / live URL / video | TO DO |
+| Public repo | DONE — https://github.com/invcadm/mintwatch |
+| Live URL / video | TO DO |
 | Submission form | TO DO |
 
 ---
@@ -87,7 +88,7 @@ Fill:
 
 | Field | Value |
 |---|---|
-| Public GitHub repository | TODO |
+| Public GitHub repository | https://github.com/invcadm/mintwatch |
 | Demo video (≤3 min, public) | TODO |
 | Project name + pitch | above |
 | CoinGecko role | above |

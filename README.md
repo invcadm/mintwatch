@@ -14,6 +14,7 @@
   <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-0b0d12?style=flat-square&logo=nextdotjs&logoColor=white" />
   <img alt="Solana" src="https://img.shields.io/badge/Solana-mainnet-1b4dff?style=flat-square&logo=solana&logoColor=white" />
   <img alt="CoinGecko Analyst" src="https://img.shields.io/badge/CoinGecko-Analyst-0f8b5f?style=flat-square" />
+  <img alt="CI" src="https://github.com/invcadm/mintwatch/actions/workflows/ci.yml/badge.svg" />
   <img alt="Tests" src="https://img.shields.io/badge/tests-29%20passing-0f8b5f?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0b0d12?style=flat-square" />
 </p>
