@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; }
+  body {
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: #0b0d12;
+    background:
+      radial-gradient(ellipse 50% 45% at 73% 18%, rgba(27, 77, 255, 0.09), transparent 68%),
+      radial-gradient(ellipse 40% 40% at 20% 85%, rgba(15, 139, 95, 0.055), transparent 70%),
+      #ffffff;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(27, 77, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 77, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 55% 45%, black 0%, transparent 76%);
+    opacity: .55;
+  }
+  .halo {
+    position: absolute;
+    width: 660px; height: 660px;
+    left: 50%; top: 48%;
+    transform: translate(-50%, -50%) rotateX(66deg);
+    border-radius: 50%;
+    border: 1px solid rgba(27, 77, 255, .13);
+    box-shadow: 0 0 100px rgba(27, 77, 255, .09), inset 0 0 80px rgba(27, 77, 255, .04);
+  }
+  .halo::before, .halo::after {
+    content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(27, 77, 255, .09);
+  }
+  .halo::before { inset: 70px; }
+  .halo::after { inset: 150px; border-color: rgba(15, 139, 95, .11); }
+  .thread {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; opacity: .75;
+  }
+
+  .stage {
+    position: absolute; inset: 0;
+    perspective: 1500px;
+    perspective-origin: 50% 42%;
+  }
+
+  .browser {
+    position: absolute;
+    width: 1030px; height: 560px;
+    left: 50%; top: 52%;
+    transform: translate(-50%, -50%) rotateX(7deg) rotateY(-10deg) rotateZ(1.1deg);
+    transform-style: preserve-3d;
+    border-radius: 18px;
+    border: 1px solid #dfe4ee;
+    background: #ffffff;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.9) inset,
+      0 45px 90px -38px rgba(11, 13, 18, .34),
+      0 15px 32px -22px rgba(11, 13, 18, .22);
+  }
+  .browser::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 18px;
+    background: linear-gradient(118deg, rgba(255,255,255,.34), transparent 35%, transparent 72%, rgba(27,77,255,.025));
+    pointer-events: none;
+  }
+  .chrome {
+    height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px;
+    border-bottom: 1px solid #e5e8ee; border-radius: 18px 18px 0 0;
+    background: #ffffff;
+  }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #e5e8ee; display: block; }
+  .chrome .url {
+    margin-left: 14px; height: 20px; flex: 1; max-width: 340px;
+    border-radius: 6px; background: #f7f8fa;
+    font: 10px/20px "JetBrains Mono", monospace; color: #8a93a3; padding: 0 9px;
+    letter-spacing: .02em;
+  }
+  .chrome .live {
+    margin-left: auto; display: flex; align-items: center; gap: 6px;
+    font: 500 10px/1 Inter, sans-serif; color: #5b6472;
+  }
+  .chrome .live s { width: 6px; height: 6px; border-radius: 50%; background: #1b4dff; box-shadow: 0 0 0 4px rgba(27,77,255,.08); }
+  .screen {
+    height: calc(100% - 34px); overflow: hidden; border-radius: 0 0 18px 18px; background: #fff;
+  }
+  .screen img {
+    display: block; width: 100%; height: auto;
+    object-fit: cover; object-position: top center;
+    transform: translateY(0);
+  }
+  .screen::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100px;
+    background: linear-gradient(transparent, rgba(255,255,255,.92));
+    border-radius: 0 0 18px 18px;
+    pointer-events: none;
+  }
+
+  .float {
+    position: absolute;
+    background: #ffffff;
+    border: 1px solid #e5e8ee;
+    border-radius: 14px;
+    box-shadow: 0 24px 50px -34px rgba(11, 13, 18, .3), 0 4px 12px -8px rgba(11, 13, 18, .14);
+    transform-style: preserve-3d;
+    overflow: hidden;
+  }
+  .float .edge { display: block; height: 2px; background: linear-gradient(90deg, rgba(27,77,255,.5), rgba(27,77,255,0)); }
+  .float .edge.green { background: linear-gradient(90deg, rgba(15,139,95,.55), rgba(15,139,95,0)); }
+  .float .edge.amber { background: linear-gradient(90deg, rgba(180,83,9,.5), rgba(180,83,9,0)); }
+  .float .inner { padding: 14px 15px 15px; }
+  .label { font: 500 9px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a93a3; }
+  .value { font: 600 20px/1 Inter, sans-serif; letter-spacing: -.04em; margin-top: 7px; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .muted { color: #5b6472; }
+
+  .card-token {
+    width: 215px; left: 120px; top: 142px;
+    transform: rotateY(9deg) rotateZ(-4deg);
+    animation: float 9s ease-in-out infinite;
+  }
+  .card-token .top { display: flex; align-items: center; gap: 8px; }
+  .avatar { width: 18px; height: 18px; border-radius: 50%; background: #f6a623; border: 1px solid rgba(11,13,18,.1); }
+  .token { font: 600 13px/1 Inter, sans-serif; letter-spacing: -.02em; }
+  .risk { margin-left: auto; font: 600 13px/1 Inter, sans-serif; color: #0f8b5f; }
+  .card-token .sub { font: 11px/1.4 Inter, sans-serif; color: #5b6472; margin-top: 7px; }
+  .spark { margin-top: 10px; width: 100%; height: 38px; }
+
+  .card-verifier {
+    width: 232px; right: 102px; top: 176px;
+    transform: rotateY(-10deg) rotateZ(3.5deg);
+    animation: float 11s ease-in-out infinite reverse;
+  }
+  .card-verifier .ok { display: flex; align-items: center; gap: 7px; margin-top: 9px; font: 500 12px/1 Inter, sans-serif; color: #0f8b5f; }
+  .card-verifier .ok i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid #c7e8da; background: #e8f5ef; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 10px; }
+  .check-row { display: flex; gap: 6px; margin-top: 12px; }
+  .check-row s { display: block; width: 22px; height: 4px; border-radius: 99px; background: #d7ece3; }
+  .check-row s:nth-child(-n+5) { background: #0f8b5f; opacity: .65; }
+  .card-verifier .tiny { margin-top: 11px; font: 10px/1.4 "JetBrains Mono", monospace; color: #8a93a3; }
+
+  .card-evidence {
+    width: 246px; left: 82px; bottom: 96px;
+    transform: rotateY(7deg) rotateZ(2.2deg);
+    animation: float 12s ease-in-out infinite .4s;
+  }
+  .card-evidence .path { margin-top: 8px; font: 11px/1.4 "JetBrains Mono", monospace; color: #5b6472; }
+  .card-evidence .hash { margin-top: 5px; font: 10px/1.4 "JetBrains Mono", monospace; color: #8a93a3; }
+  .card-evidence .bar { margin-top: 11px; height: 3px; border-radius: 99px; background: #edf1f7; overflow: hidden; }
+  .card-evidence .bar b { display: block; width: 67%; height: 100%; background: #1b4dff; opacity: .55; border-radius: 99px; }
+
+  .card-calm {
+    width: 205px; right: 154px; bottom: 112px;
+    transform: rotateY(-8deg) rotateZ(-2.5deg);
+    animation: float 10s ease-in-out infinite .8s reverse;
+  }
+  .card-calm .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #0f8b5f; margin-right: 6px; }
+  .card-calm .who { margin-top: 8px; font: 12px/1.4 Inter, sans-serif; color: #5b6472; }
+
+  .caption {
+    position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px;
+    font: 500 10px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8a93a3;
+    white-space: nowrap;
+  }
+  .caption i { width: 5px; height: 5px; border-radius: 50%; background: #1b4dff; }
+  .caption span { color: #0b0d12; letter-spacing: .06em; }
+  .caption .sep { color: #d3d9e3; }
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="halo"></div>
+  <svg class="thread" viewBox="0 0 1600 900" fill="none">
+    <path d="M 210 280 C 330 320, 380 400, 425 438" stroke="#e5e8ee" stroke-width="1"/>
+    <path d="M 1288 272 C 1200 320, 1168 390, 1150 438" stroke="#e5e8ee" stroke-width="1"/>
+    <path d="M 233 690 C 380 670, 420 610, 468 570" stroke="#e5e8ee" stroke-width="1"/>
+    <path d="M 1320 704 C 1200 676, 1165 622, 1138 580" stroke="#e5e8ee" stroke-width="1"/>
+    <circle cx="210" cy="280" r="3" fill="#1b4dff" opacity=".45"/>
+    <circle cx="1288" cy="272" r="3" fill="#1b4dff" opacity=".35"/>
+    <circle cx="233" cy="690" r="3" fill="#0f8b5f" opacity=".35"/>
+    <circle cx="1320" cy="704" r="3" fill="#1b4dff" opacity=".35"/>
+  </svg>
+
+  <div class="stage">
+    <div class="browser">
+      <div class="chrome">
+        <i></i><i></i><i></i>
+        <div class="url">mintwatch.local / watchlist</div>
+        <div class="live"><s></s> Live</div>
+      </div>
+      <div class="screen">
+        <img src="screenshots/dashboard.png" alt="Mintwatch dashboard" />
+      </div>
+    </div>
+  </div>
+
+  <div class="float card-token">
+    <span class="edge"></span>
+    <div class="inner">
+      <div class="top"><span class="avatar"></span><span class="token">BONK</span><span class="risk">19</span></div>
+      <div class="sub">Mint authority absent · calm</div>
+      <svg class="spark" viewBox="0 0 180 38" preserveAspectRatio="none">
+        <path d="M0 30 L16 27 L30 29 L46 22 L60 25 L76 14 L92 19 L108 12 L124 17 L142 9 L158 13 L180 7 L180 38 L0 38 Z" fill="#1b4dff" opacity=".08"/>
+        <path d="M0 30 L16 27 L30 29 L46 22 L60 25 L76 14 L92 19 L108 12 L124 17 L142 9 L158 13 L180 7" stroke="#1b4dff" stroke-width="1.4" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="float card-verifier">
+    <span class="edge green"></span>
+    <div class="inner">
+      <div class="label">Verifier report</div>
+      <div class="ok"><i>✓</i> Verified · 0 unmatched</div>
+      <div class="check-row"><s></s><s></s><s></s><s></s><s></s><s></s></div>
+      <div class="tiny">evidence coverage · slots · numbers · temporal</div>
+    </div>
+  </div>
+
+  <div class="float card-evidence">
+    <span class="edge"></span>
+    <div class="inner">
+      <div class="label">Evidence E11</div>
+      <div class="path">/tokens/{address}/pools</div>
+      <div class="hash">sha256 · 8f2c41ab…</div>
+      <div class="bar"><b></b></div>
+    </div>
+  </div>
+
+  <div class="float card-calm">
+    <span class="edge green"></span>
+    <div class="inner">
+      <div class="label"><span class="dot"></span>Watch loop</div>
+      <div class="value">60s <span class="muted" style="font-size:12px;font-weight:400;letter-spacing:0">cadence</span></div>
+      <div class="who">authority · liquidity · holders</div>
+    </div>
+  </div>
+
+  <div class="caption"><span>Mintwatch</span><span class="sep">/</span>Continuous risk intelligence<i></i>Evidence first</div>
+</body>
+</html>

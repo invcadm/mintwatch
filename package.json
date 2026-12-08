@@ -1,0 +1,62 @@
+{
+  "name": "mintwatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-grounded risk watchdog for Solana tokens",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "worker": "tsx worker/index.ts",
+    "dev:all": "concurrently -n web,worker -c cyan,magenta \"npm:dev\" \"npm:worker\"",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "demo:rotate-authority": "tsx scripts/rotate-authority.ts",
+    "demo:seed": "tsx scripts/seed.ts",
+    "demo:simulate": "tsx scripts/demo-simulate.ts",
+    "demo:reset": "tsx scripts/reset.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.117",
+    "@ai-sdk/openai": "^2.0.44",
+    "@ai-sdk/openai-compatible": "^1.0.25",
+    "@solana/web3.js": "^1.99.0",
+    "ai": "^5.0.70",
+    "better-sqlite3": "^12.4.1",
+    "drizzle-orm": "^0.45.4",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^9.2.1",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.6",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.34",
+    "stream-json": "^3.9.0",
+    "undici": "^6.29.2",
+    "jayson": {
+      "uuid": "^11.1.1"
+    }
+  }
+}
