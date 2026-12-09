@@ -1,6 +1,7 @@
 # Mintwatch — demo video
 
-**Watch:** [mintwatch-demo.mp4](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)  
+**Watch:** [invcadm.github.io/mintwatch-demo](https://invcadm.github.io/mintwatch-demo/) · [direct MP4](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)  
+**Player source:** https://github.com/invcadm/mintwatch-demo  
 **Runtime:** 2:38 · 1920×1080 · 30 fps · H.264 / AAC  
 **Local backup:** `demo/mintwatch-demo.mp4` (gitignored)
 

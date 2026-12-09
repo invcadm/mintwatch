@@ -2,7 +2,7 @@
 
 **Track:** AI Agents (Long Tail hackathon, CoinGecko API × Superteam)
 **Repo:** `https://github.com/invcadm/mintwatch`
-**Demo video:** [2:38 · narrated · GitHub release](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)
+**Demo video:** [2:38 · narrated player](https://invcadm.github.io/mintwatch-demo/) · [direct MP4](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)
 **Run locally:** `git clone https://github.com/invcadm/mintwatch.git && cd mintwatch && npm install && npm run dev` (fixtures fallback in README)
 
 ---
@@ -26,7 +26,7 @@
 | README + `.env.example` + DEMO + VERIFIER docs | DONE |
 | Screenshots | DONE — `docs/screenshots` |
 | Public repo | DONE — https://github.com/invcadm/mintwatch |
-| Demo video | DONE — 2:38, narrated, public GitHub release asset |
+| Demo video | DONE — 2:38, narrated, public player + direct MP4 |
 | Live URL | NOT DEPLOYED — judges run locally; fixture fallback included |
 | Submission form | TO DO |
 
@@ -90,7 +90,7 @@ Fill:
 | Field | Value |
 |---|---|
 | Public GitHub repository | https://github.com/invcadm/mintwatch |
-| Demo video (≤3 min, public) | https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4 |
+| Demo video (≤3 min, public) | https://invcadm.github.io/mintwatch-demo/ |
 | Project name + pitch | above |
 | CoinGecko role | above |
 | Solana role | above |

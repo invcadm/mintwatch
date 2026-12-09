@@ -1,6 +1,6 @@
 # MintWatch — three-minute demo
 
-The submitted walkthrough is already rendered: [2:38 narrated video](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4). Production notes and transcript live in [docs/VIDEO.md](docs/VIDEO.md). This file remains the live-demo script.
+The submitted walkthrough is already rendered: [2:38 narrated video](https://invcadm.github.io/mintwatch-demo/). Production notes and transcript live in [docs/VIDEO.md](docs/VIDEO.md). This file remains the live-demo script.
 
 Recorded backup beats live demos. Rehearse this twice, then record.
 
