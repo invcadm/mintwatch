@@ -13,7 +13,7 @@ export const maxDuration = 60;
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const Body = z.object({
   usdAmount: z.number().min(10).max(10_000_000).optional(),
-  taker: z.string().regex(MINT_RE).optional(),
+  taker: z.string().regex(MINT_RE).nullish(),
 });
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
