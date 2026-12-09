@@ -2,8 +2,8 @@
 
 **Track:** AI Agents (Long Tail hackathon, CoinGecko API × Superteam)
 **Repo:** `https://github.com/invcadm/mintwatch`
-**Demo video:** [2:38 · narrated player](https://invcadm.github.io/mintwatch-demo/) · [direct MP4](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)
-**Form note:** the form asks for YouTube, Loom or X. Upload `demo/mintwatch-demo.mp4`, then paste that URL. The player above stays as the public preview.
+**Demo video:** `demo/mintwatch-demo.mp4` (local, 2:38). Not hosted on GitHub.
+**Form note:** upload the MP4 to YouTube, Loom or X, then paste that URL.
 **Run locally:** `git clone https://github.com/invcadm/mintwatch.git && cd mintwatch && npm install && npm run dev` (fixtures fallback in README)
 
 ---
@@ -27,7 +27,7 @@
 | README + `.env.example` + DEMO + VERIFIER docs | DONE |
 | Screenshots | DONE — `docs/screenshots` |
 | Public repo | DONE — https://github.com/invcadm/mintwatch |
-| Demo video | DONE — 2:38, narrated; public player + direct MP4. Upload to YouTube/Loom/X for the form. |
+| Demo video | DONE — 2:38 rendered locally; GitHub copies removed. Upload to YouTube/Loom/X for the form. |
 | Live URL | NOT DEPLOYED — judges run locally; fixture fallback included |
 | Submission form | TO DO |
 
@@ -107,7 +107,7 @@ Fill:
 - [x] `npm test` passes (CI, 29 tests).
 - [x] `npm run build` passes (CI).
 - [x] Screenshots regenerate with live data and show source badges.
-- [x] Demo video recorded (2:38) with local backup, public player and release asset.
+- [x] Demo video recorded (2:38) with local backup; GitHub copies removed.
 - [ ] Demo video uploaded to YouTube/Loom/X (form requirement).
 - [x] Devnet vs mainnet and simulated vs live labels are visible in the recording.
 - [x] README attribution: "Data provided by CoinGecko", "Built on Solana".

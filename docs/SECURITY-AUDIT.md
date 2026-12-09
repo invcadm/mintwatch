@@ -84,9 +84,6 @@ Production HTTP checks:
 
 ## Run
 
-```powershell
-cd E:\hackathon2\mintwatch
+```bash
 npm run dev
 ```
-
-The previous `npm run dev` error was from `E:\hackathon2`; there is no `package.json` at that root.

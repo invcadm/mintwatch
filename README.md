@@ -19,10 +19,6 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0b0d12?style=flat-square" />
 </p>
 
-<p align="center">
-  <a href="https://invcadm.github.io/mintwatch-demo/"><strong>▶ Watch the 2:38 demo</strong></a>
-</p>
-
 ---
 
 ## The problem
@@ -90,7 +86,7 @@ npm run build
 - **Grounding** — immutable evidence rows, Zod facts, numeric slots, post-generation verifier, deterministic fallback.
 - **Security** — same-origin write guards, per-IP rate limits, body caps, strict policy schemas, security headers. [`Security audit →`](docs/SECURITY-AUDIT.md)
 
-Demo: [video (2:38)](https://invcadm.github.io/mintwatch-demo/) · [recording script](DEMO.md) · [verifier design](docs/VERIFIER.md) · [security audit](docs/SECURITY-AUDIT.md).
+Documentation: [demo script](DEMO.md) · [video notes](docs/VIDEO.md) · [verifier design](docs/VERIFIER.md) · [security audit](docs/SECURITY-AUDIT.md).
 
 ## Attribution
 

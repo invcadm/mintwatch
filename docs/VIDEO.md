@@ -1,9 +1,8 @@
 # Mintwatch — demo video
 
-**Watch:** [invcadm.github.io/mintwatch-demo](https://invcadm.github.io/mintwatch-demo/) · [direct MP4](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)  
-**Player source:** https://github.com/invcadm/mintwatch-demo  
+**Artifact:** `demo/mintwatch-demo.mp4` (local, gitignored; not hosted on GitHub)  
 **Runtime:** 2:38 · 1920×1080 · 30 fps · H.264 / AAC  
-**Local backup:** `demo/mintwatch-demo.mp4` (gitignored)
+**Form:** upload this file to YouTube, Loom or X, then paste the URL into the submission form.
 
 The video is a narrated product walkthrough built from screenshots of the running app. The demo-lab segment shows a **simulated** authority rotation; the collector, rules, investigator, composer and verifier are the real pipeline, and the simulated read is labelled `demo://` / `SIM` throughout.
 
