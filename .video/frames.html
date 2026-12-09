@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; background: #fff; }
+  body { font-family: Inter, "Segoe UI", sans-serif; color: #0b0d12; }
+  .scene { display: none; position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: hidden; }
+  .scene.active { display: block; }
+  .paper {
+    background:
+      radial-gradient(ellipse 50% 60% at 90% 8%, rgba(27,77,255,.07), transparent 70%),
+      radial-gradient(ellipse 45% 50% at 8% 100%, rgba(15,139,95,.04), transparent 70%),
+      #ffffff;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, rgba(27,77,255,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(27,77,255,.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black, transparent 75%);
+  }
+  .brand {
+    position: absolute; left: 70px; top: 48px;
+    font: 600 12px/1 "JetBrains Mono", monospace; letter-spacing: .18em; color: #0b0d12;
+  }
+  .page {
+    position: absolute; right: 72px; top: 48px;
+    font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #8a93a3;
+  }
+  .eyebrow { font: 500 14px/1 Inter, sans-serif; letter-spacing: .02em; color: #1b4dff; }
+  .display { font: 600 58px/.98 Inter, sans-serif; letter-spacing: -.05em; margin: 18px 0 0; }
+  .display em { font-style: italic; font-weight: 400; color: #5b6472; }
+  .body { font: 400 17px/1.65 Inter, sans-serif; color: #5b6472; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    border-radius: 999px; padding: 7px 11px;
+    font: 500 10px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase;
+    color: #1b4dff; background: #eef2ff; border: 1px solid #c9d6ff;
+  }
+  .pill.green { color: #0f8b5f; background: #e8f5ef; border-color: #c7e8da; }
+  .pill.amber { color: #b45309; background: #fff7ed; border-color: #fed7aa; }
+  .pill.red { color: #d92d20; background: #fef3f2; border-color: #fecdca; }
+  .pill i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }
+
+  .product .copy { position: absolute; left: 72px; top: 180px; width: 430px; }
+  .product .display { font-size: 50px; }
+  .product .body { margin: 20px 0 0; max-width: 39ch; font-size: 16px; }
+  .product .pill { margin-top: 23px; }
+  .product .scene-caption { position: absolute; left: 72px; bottom: 52px; font: 500 12px/1.4 Inter, sans-serif; color: #5b6472; }
+  .product .scene-caption b { color: #0b0d12; font-weight: 500; }
+
+  .window {
+    position: absolute; right: 54px; top: 126px;
+    width: 1010px; height: 665px;
+    border: 1px solid #dfe4ee; border-radius: 17px; background: #fff;
+    transform: perspective(1800px) rotateY(-4deg) rotateX(1.6deg);
+    box-shadow: 0 40px 90px -46px rgba(11,13,18,.35), 0 12px 28px -20px rgba(11,13,18,.18);
+    overflow: hidden;
+  }
+  .window::after {
+    content: ""; position: absolute; inset: 0; border-radius: 17px;
+    background: linear-gradient(115deg, rgba(255,255,255,.25), transparent 40%, transparent 75%, rgba(27,77,255,.03));
+    pointer-events: none;
+  }
+  .chrome { height: 34px; border-bottom: 1px solid #e5e8ee; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #fff; }
+  .chrome s { width: 7px; height: 7px; border-radius: 50%; background: #e5e8ee; display: block; }
+  .chrome .url { margin-left: 10px; height: 20px; max-width: 390px; flex: 1; padding: 0 9px; background: #f7f8fa; border-radius: 5px; font: 10px/20px "JetBrains Mono", monospace; color: #8a93a3; }
+  .chrome .live { margin-left: auto; display: flex; align-items: center; gap: 6px; font: 500 10px/1 Inter, sans-serif; color: #5b6472; }
+  .chrome .live s { width: 6px; height: 6px; background: #1b4dff; box-shadow: 0 0 0 3px rgba(27,77,255,.08); }
+  .window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .window .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, rgba(255,255,255,.94)); }
+
+  .callout {
+    position: absolute; border: 1px solid #e5e8ee; background: #fff; border-radius: 12px;
+    padding: 13px 15px; box-shadow: 0 18px 40px -32px rgba(11,13,18,.32);
+    font: 400 11px/1.5 Inter, sans-serif; color: #5b6472;
+  }
+  .callout b { display: block; font: 500 13px/1.4 Inter, sans-serif; color: #0b0d12; }
+  .callout .k { font: 500 9px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #8a93a3; }
+  .callout.accent { border-color: #fed7aa; background: #fff7ed; }
+  .callout.accent b { color: #b45309; }
+  .callout.green { border-color: #c7e8da; background: #e8f5ef; }
+  .callout.green b { color: #0f8b5f; }
+
+  /* title */
+  #title { background: #0b0d12; color: #fff; }
+  #title .bg { position: absolute; right: -90px; top: 0; width: 1220px; height: 900px; background: url("../docs/hero-3d.png") center/cover no-repeat; opacity: .96; }
+  #title .veil { position: absolute; inset: 0; background: linear-gradient(90deg, #0b0d12 0%, rgba(11,13,18,.96) 43%, rgba(11,13,18,.72) 62%, rgba(11,13,18,.08) 100%); }
+  #title .brand, #title .page { color: rgba(255,255,255,.55); }
+  #title .copy { position: absolute; left: 78px; top: 192px; width: 820px; }
+  #title .display { color: #fff; font-size: 78px; max-width: 14ch; }
+  #title .display em { color: #b5bcc8; }
+  #title .body { color: #aab2bf; max-width: 42ch; margin-top: 28px; font-size: 18px; }
+  #title .pill { color: #b6c8ff; background: rgba(27,77,255,.14); border-color: rgba(140,168,255,.25); }
+  #title .foot { position: absolute; left: 78px; bottom: 58px; display: flex; gap: 28px; font: 500 10px/1 "JetBrains Mono", monospace; letter-spacing: .1em; color: rgba(255,255,255,.4); text-transform: uppercase; }
+  #title .foot b { color: rgba(255,255,255,.82); font-weight: 500; }
+
+  /* problem */
+  #problem .copy { position: absolute; left: 78px; top: 126px; width: 1340px; }
+  #problem .display { font-size: 72px; max-width: 18ch; }
+  #problem .body { max-width: 50ch; margin-top: 22px; font-size: 17px; }
+  #problem .items { position: absolute; left: 78px; right: 78px; bottom: 118px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  #problem .item { border-top: 1px solid #e5e8ee; padding-top: 19px; }
+  #problem .num { font: 500 11px/1 "JetBrains Mono", monospace; color: #1b4dff; }
+  #problem .item h3 { margin: 10px 0 5px; font: 500 19px/1.2 Inter, sans-serif; letter-spacing: -.02em; }
+  #problem .item p { margin: 0; font: 400 13px/1.55 Inter, sans-serif; color: #5b6472; }
+  #problem .caption { position: absolute; left: 78px; bottom: 48px; font: 500 11px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: #8a93a3; }
+
+  /* loop */
+  #loop .copy { position: absolute; left: 78px; top: 118px; }
+  #loop .display { font-size: 62px; }
+  #loop .body { max-width: 48ch; margin-top: 20px; }
+  #loop .steps { position: absolute; left: 78px; right: 78px; bottom: 230px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  #loop .step { border-top: 1px solid #e5e8ee; padding-top: 18px; }
+  #loop .step .n { font: 500 11px/1 "JetBrains Mono", monospace; color: #1b4dff; }
+  #loop .step h3 { margin: 11px 0 5px; font: 600 22px/1.1 Inter, sans-serif; letter-spacing: -.03em; }
+  #loop .step p { margin: 0; font: 400 13px/1.55 Inter, sans-serif; color: #5b6472; }
+  #loop .code {
+    position: absolute; left: 78px; right: 78px; bottom: 64px; height: 118px;
+    background: #0b0d12; border-radius: 14px; display: flex; align-items: center; padding: 0 34px;
+    font: 500 20px/1 "JetBrains Mono", monospace; color: #d7deea; letter-spacing: -.02em;
+  }
+  #loop .code span { color: #8ef0c8; }
+  #loop .code small { margin-left: auto; font: 400 10px/1.4 "JetBrains Mono", monospace; color: rgba(255,255,255,.35); text-align: right; letter-spacing: .04em; }
+
+  /* end */
+  #end { background: #f7f8fa; }
+  #end .copy { position: absolute; left: 50%; top: 190px; transform: translateX(-50%); width: 1100px; text-align: center; }
+  #end .eyebrow { color: #1b4dff; }
+  #end .display { font-size: 78px; max-width: 16ch; margin: 19px auto 0; }
+  #end .body { max-width: 44ch; margin: 24px auto 0; }
+  #end .links { margin-top: 38px; display: flex; align-items: center; justify-content: center; gap: 18px; font: 500 12px/1 "JetBrains Mono", monospace; color: #5b6472; }
+  #end .links b { color: #0b0d12; font-weight: 500; }
+  #end .foot { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); font: 500 10px/1 "JetBrains Mono", monospace; letter-spacing: .12em; color: #8a93a3; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="scene" id="title">
+    <div class="bg"></div><div class="veil"></div>
+    <div class="brand">MINTWATCH</div><div class="page">AI AGENTS / 2026</div>
+    <div class="copy">
+      <div class="pill"><i></i> Continuous risk intelligence</div>
+      <h1 class="display">Risk doesn't<br />announce itself.<br /><em>We keep watching.</em></h1>
+      <p class="body">Evidence-grounded token risk on Solana. Authority rotations, liquidity drains and holder spikes — caught after the launch-day check.</p>
+    </div>
+    <div class="foot"><span><b>CoinGecko</b> Analyst</span><span><b>Solana</b> RPC</span><span><b>Jupiter</b> exits</span></div>
+  </div>
+
+  <div class="scene paper product" id="dashboard">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">03 / 10</div>
+    <div class="copy">
+      <div class="pill"><i></i> Live watch loop</div>
+      <h1 class="display">Continuous<br />attention.</h1>
+      <p class="body">A sixty-second watch over the tokens you hold. CoinGecko market data, Solana mint state, holders and liquidity — all written to an evidence ledger.</p>
+      <div class="pill green"><i></i> Every number has a hash</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / watchlist</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/dashboard.png" alt="Mintwatch dashboard" style="object-position: 50% 18%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>WATCHLIST</b> &nbsp; Price · authority · top-10 concentration · last scan</div>
+  </div>
+
+  <div class="scene paper product" id="token">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">05 / 10</div>
+    <div class="copy">
+      <div class="pill"><i></i> Source cross-check</div>
+      <h1 class="display">Two sources.<br />One truth surface.</h1>
+      <p class="body">CoinGecko and Solana RPC sit side by side. If they disagree about authority, Mintwatch keeps both, raises severity, and shows the conflict.</p>
+      <div class="pill amber"><i></i> disagreement stays visible</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / token / BONK</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/token.png" alt="Token detail" style="object-position: 50% 0%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>TOKEN DETAIL</b> &nbsp; Authority · price · holder distribution · rules</div>
+  </div>
+
+  <div class="scene paper product" id="demo">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">06 / 10</div><div class="copy"><div class="pill amber"><i></i> Simulated event</div>
+      <h1 class="display">Make it<br />dangerous.</h1>
+      <p class="body">One labelled authority flip. The collector, rules, investigator, composer and verifier are real. Only the authority read is simulated — and stays marked.</p>
+      <div class="pill"><i></i> demo:// rows are evidence</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / demo</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/demo.png" alt="Demo lab" style="object-position: 50% 0%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>DEMO LAB</b> &nbsp; Rotate authority · scan · challenge verifier</div>
+  </div>
+
+  <div class="scene paper product" id="incident">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">07 / 10</div>
+    <div class="copy">
+      <div class="pill green"><i></i> Verified incident</div>
+      <h1 class="display">Receipts,<br />not rumors.</h1>
+      <p class="body">Every sentence carries citation chips. Every number is rendered from a fact slot and matched back to the ledger. Open any source to inspect the raw response.</p>
+      <div class="pill green"><i></i> 3 matched · 0 unmatched</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / incidents / inc_2ef5…</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/incident.png" alt="Incident detail" style="object-position: 50% 0%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>INCIDENT</b> &nbsp; Claims · citations · verifier report · raw evidence</div>
+  </div>
+
+  <div class="scene paper product" id="challenge">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">08 / 10</div>
+    <div class="copy">
+      <div class="pill red"><i></i> Adversarial check</div>
+      <h1 class="display">Catch the<br />hallucination.</h1>
+      <p class="body">A fabricated draft claims the deployer withdrew $12.4M. The verifier rejects it: one unmatched number, unsupported time window, 4 of 6 checks pass.</p>
+      <div class="pill red"><i></i> rejected</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / demo / challenge</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/verifier-challenge.png" alt="Verifier challenge" style="object-position: 50% 15%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>VERIFIER</b> &nbsp; Numeric tokens · unit families · citations · temporal claims</div>
+  </div>
+
+  <div class="scene paper product" id="quote">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">09 / 10</div>
+    <div class="copy">
+      <div class="pill"><i></i> Human signatures only</div>
+      <h1 class="display">Prepared.<br />Never signed.</h1>
+      <p class="body">Mintwatch asks Jupiter for an exit quote — route, impact, expected out — then hands an unsigned transaction to Phantom. The human signs. No autonomous fund movement.</p>
+      <div class="pill"><i></i> Jupiter · Phantom</div>
+    </div>
+    <div class="window">
+      <div class="chrome"><s></s><s></s><s></s><div class="url">mintwatch.local / incidents / actions</div><div class="live"><s></s> live</div></div>
+      <img src="../docs/screenshots/exit-quote.png" alt="Jupiter exit quote" style="object-position: 50% 18%;" />
+      <div class="shade"></div>
+    </div>
+    <div class="scene-caption"><b>ACTION</b> &nbsp; Quote-only mode · unsigned transaction · human signature</div>
+  </div>
+
+  <div class="scene paper" id="problem">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">THE PROBLEM</div>
+    <div class="copy">
+      <div class="eyebrow">The problem</div>
+      <h1 class="display">Most checks are a snapshot.<br /><em>Risk is not.</em></h1>
+      <p class="body">A token can pass the launch-day screen and still change at block one thousand. The dangerous events are not in the initial report.</p>
+    </div>
+    <div class="items">
+      <div class="item"><div class="num">01</div><h3>Authority moves</h3><p>Mint or freeze authority can rotate after the token is already in your wallet.</p></div>
+      <div class="item"><div class="num">02</div><h3>Liquidity drains</h3><p>Reserve depth can disappear faster than a dashboard refresh.</p></div>
+      <div class="item"><div class="num">03</div><h3>Holders concentrate</h3><p>Top-10 ownership can spike when everyone is looking somewhere else.</p></div>
+    </div>
+    <div class="caption">The gap is not data. It is continuous, provable attention.</div>
+  </div>
+
+  <div class="scene paper" id="loop">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">THE LOOP</div>
+    <div class="copy">
+      <div class="eyebrow">How it works</div>
+      <h1 class="display">Deterministic by design.<br /><em>The model only writes.</em></h1>
+      <p class="body">Thresholds, severity and cooldowns live in the rule engine. The composer never emits a digit. A verifier checks the prose after generation.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Collect</h3><p>CoinGecko + Solana RPC reads land in the evidence ledger.</p></div>
+      <div class="step"><div class="n">02</div><h3>Evaluate</h3><p>Twelve rules compare typed facts against policy.</p></div>
+      <div class="step"><div class="n">03</div><h3>Verify</h3><p>Numbers, units, citations, contradictions and time windows.</p></div>
+      <div class="step"><div class="n">04</div><h3>Act</h3><p>Alert, prepare a Jupiter exit, attest. Human signs.</p></div>
+    </div>
+    <div class="code">collect <span>&nbsp;→&nbsp;</span> extract <span>&nbsp;→&nbsp;</span> evaluate <span>&nbsp;→&nbsp;</span> verify <span>&nbsp;→&nbsp;</span> act<small>no LLM tool access<br />no digits from the composer</small></div>
+  </div>
+
+  <div class="scene paper" id="end">
+    <div class="grid"></div><div class="brand">MINTWATCH</div><div class="page">END</div>
+    <div class="copy">
+      <div class="eyebrow">Mintwatch</div>
+      <h1 class="display">Watch the ones.<br /><em>You can't afford to miss.</em></h1>
+      <p class="body">Evidence-grounded risk for Solana tokens. Read the code, run the loop, or challenge the verifier yourself.</p>
+      <div class="links"><b>github.com/invcadm/mintwatch</b><span>·</span><b>npm run dev</b></div>
+    </div>
+    <div class="foot">Data provided by CoinGecko · Built on Solana · MIT</div>
+  </div>
+
+  <script>
+    const scene = new URLSearchParams(location.search).get("scene") || "title";
+    document.querySelectorAll(".scene").forEach((el) => el.classList.toggle("active", el.id === scene));
+  </script>
+</body>
+</html>

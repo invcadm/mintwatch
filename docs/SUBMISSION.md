@@ -100,15 +100,16 @@ Fill:
 
 ## Final checklist before submitting
 
-- [ ] `git grep -iE "cg-|sk-|api[_-]?key|secret|TELEGRAM_BOT_TOKEN="` returns no real keys.
-- [ ] `.env` is untracked; `.env.example` contains placeholders only.
-- [ ] Clean clone: `npm install && npm run db:migrate && npm run dev` works.
-- [ ] `npm test` passes.
-- [ ] `npm run build` passes.
-- [ ] Screenshots regenerate with live data and show source badges.
-- [x] Demo video recorded (2:38) with local backup and public release asset.
+- [x] `git grep -iE "cg-|sk-|api[_-]?key|secret|TELEGRAM_BOT_TOKEN="` returns no real keys.
+- [x] `.env` is untracked; `.env.example` contains placeholders only.
+- [x] Clean clone: `npm ci && npm run db:migrate && USE_FIXTURES=1 npm run dev` works; `/api/health` returns 200.
+- [x] `npm test` passes (CI, 29 tests).
+- [x] `npm run build` passes (CI).
+- [x] Screenshots regenerate with live data and show source badges.
+- [x] Demo video recorded (2:38) with local backup, public player and release asset.
 - [x] Devnet vs mainnet and simulated vs live labels are visible in the recording.
-- [ ] README attribution: "Data provided by CoinGecko", "Built on Solana".
-- [ ] Public repo includes MIT LICENSE.
-- [ ] Live URL (if deployed) uses a Railway volume and `ENABLE_WORKER=true`.
+- [x] README attribution: "Data provided by CoinGecko", "Built on Solana".
+- [x] Public repo includes MIT LICENSE.
+- [x] Local demo path verified end-to-end (clean clone, fixtures mode, health 200).
+- [ ] Optional: deploy with a Railway volume and `ENABLE_WORKER=true`.
 - [ ] Submit by **18:00 UTC on 15 Dec 2026**.

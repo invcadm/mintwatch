@@ -46,7 +46,7 @@ The video is a narrated product walkthrough built from screenshots of the runnin
 
 ## Rebuild
 
-The pipeline lives in `.video/` and is intentionally gitignored. Requirements: Node 20+, Python 3.11+, `ffmpeg`/`ffprobe`, `pip install edge-tts`.
+The pipeline lives in `.video/` (source committed; generated frames, audio and clips are gitignored). Requirements: Node 20+, Python 3.11+, `ffmpeg`/`ffprobe`, `pip install edge-tts`.
 
 ```bash
 python .video/make_audio.py   # narration → 48 kHz mono WAV

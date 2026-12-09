@@ -20,7 +20,10 @@ coverage/
 .vercel/
 
 .demo/
-.video/
+.video/*
+!.video/frames.html
+!.video/make_audio.py
+!.video/build-video.mjs
 demo/
 
 *.bak
