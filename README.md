@@ -86,7 +86,7 @@ npm run build
 - **Grounding** — immutable evidence rows, Zod facts, numeric slots, post-generation verifier, deterministic fallback.
 - **Security** — same-origin write guards, per-IP rate limits, body caps, strict policy schemas, security headers. [`Security audit →`](docs/SECURITY-AUDIT.md)
 
-Documentation: [three-minute demo](DEMO.md) · [verifier design](docs/VERIFIER.md) · [security audit](docs/SECURITY-AUDIT.md).
+Demo: [video (2:38)](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4) · [recording script](DEMO.md) · [verifier design](docs/VERIFIER.md) · [security audit](docs/SECURITY-AUDIT.md).
 
 ## Attribution
 

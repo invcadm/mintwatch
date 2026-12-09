@@ -20,7 +20,7 @@ coverage/
 .vercel/
 
 .demo/
-
+.video/
+demo/
 
 *.bak
-

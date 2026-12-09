@@ -2,8 +2,8 @@
 
 **Track:** AI Agents (Long Tail hackathon, CoinGecko API × Superteam)
 **Repo:** `https://github.com/invcadm/mintwatch`
-**Live app:** `TODO: Railway URL` (or run locally — see README)
-**Demo video:** `TODO: ≤3:00 link`
+**Demo video:** [2:38 · narrated · GitHub release](https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4)
+**Run locally:** `git clone https://github.com/invcadm/mintwatch.git && cd mintwatch && npm install && npm run dev` (fixtures fallback in README)
 
 ---
 
@@ -26,7 +26,8 @@
 | README + `.env.example` + DEMO + VERIFIER docs | DONE |
 | Screenshots | DONE — `docs/screenshots` |
 | Public repo | DONE — https://github.com/invcadm/mintwatch |
-| Live URL / video | TO DO |
+| Demo video | DONE — 2:38, narrated, public GitHub release asset |
+| Live URL | NOT DEPLOYED — judges run locally; fixture fallback included |
 | Submission form | TO DO |
 
 ---
@@ -89,7 +90,7 @@ Fill:
 | Field | Value |
 |---|---|
 | Public GitHub repository | https://github.com/invcadm/mintwatch |
-| Demo video (≤3 min, public) | TODO |
+| Demo video (≤3 min, public) | https://github.com/invcadm/mintwatch/releases/download/v0.1.0/mintwatch-demo.mp4 |
 | Project name + pitch | above |
 | CoinGecko role | above |
 | Solana role | above |
@@ -105,8 +106,8 @@ Fill:
 - [ ] `npm test` passes.
 - [ ] `npm run build` passes.
 - [ ] Screenshots regenerate with live data and show source badges.
-- [ ] Demo video recorded with backup file.
-- [ ] Devnet vs mainnet and simulated vs live labels are visible in the recording.
+- [x] Demo video recorded (2:38) with local backup and public release asset.
+- [x] Devnet vs mainnet and simulated vs live labels are visible in the recording.
 - [ ] README attribution: "Data provided by CoinGecko", "Built on Solana".
 - [ ] Public repo includes MIT LICENSE.
 - [ ] Live URL (if deployed) uses a Railway volume and `ENABLE_WORKER=true`.
