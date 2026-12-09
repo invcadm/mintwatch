@@ -19,6 +19,10 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0b0d12?style=flat-square" />
 </p>
 
+<p align="center">
+  <a href="https://invcadm.github.io/mintwatch-demo/"><strong>▶ Watch the 2:38 demo</strong></a>
+</p>
+
 ---
 
 ## The problem
